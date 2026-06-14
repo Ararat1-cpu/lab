@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме - Свинухов Данила Игоревич</title>
+    <style>
+        :root {
+            /* Обновленная зеленая цветовая гамма */
+            --primary-color: #2e7d32; /* Насыщенный зеленый для шапки */
+            --accent-color: #4caf50;  /* Светлый зеленый для акцентов */
+            --text-main: #333333;
+            --text-secondary: #666666;
+            --bg-light: #f8f9fa;
+            --tag-bg: #e8f5e9; /* Очень светло-зеленый фон для тегов */
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-info h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header-info h2 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .contact-details {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        /* Main Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: 800px;
+        }
+
+        /* Sidebar (Left Column) */
+        aside {
+            background-color: #fcfcfc;
+            padding: 30px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        /* Content Area (Right Column) */
+        section.content-area {
+            padding: 30px 40px;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        /* Lists and Items */
+        .info-group {
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+        }
+
+        /* Tags/Skills */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: var(--tag-bg);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Timeline/Education/Experience */
+        .timeline-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .item-subtitle {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .item-date {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .item-desc ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio Link Button */
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-note {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: var(--tag-bg);
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .contact-details {
+                justify-content: center;
+            }
+            aside {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="header-info">
+            <h1>Свинухов Данила Игоревич</h1>
+            <h2>Студент Пензенского государственного технического университета</h2>
+            <div class="contact-details">
+                <span class="contact-item">✉️ ttyle@bk.ru</span>
+                <span class="contact-item">📞 +7 (986) 732-18-82</span>
+                <span class="contact-item">📍 Сердобск, Пензенская обл. Россия</span>
+                <a href="https://github.com/Ararat1-cpu" target="_blank">🐙 github.com/Ararat1-cpu</a>
+            </div>
+        </div>
+        <img src="https://sun9-32.userapi.com/s/v1/ig2/YcLOgCX7twhy_m2yjXXBcYuz6D9J4TKqqWMKQ8oQ-0uOlJ5sgaQeVDTbddCo0S7XcbhnyxOVvhiCSIo8M9qMOvTA.jpg?quality=95&as=32x57,48x85,72x128,108x191,160x284,240x425,360x638,480x851,540x957,640x1135,720x1276,1080x1915,1280x2269,1440x2553,1444x2560&from=bu&u=uaaSV8iKK8wHvVxxrqL5yWlqE-cL80eaFHgO-TfnFB0&cs=1444x0" alt="Фото профиля" class="profile-photo">
+    </header>
+
+    <div class="main-content">
+        <!-- Left Sidebar -->
+        <aside>
+            <div class="section">
+                <div class="section-title">Личная информация</div>
+                
+                <div class="info-group">
+                    <div class="info-label">Дата рождения</div>
+                    <div class="info-value">30 сентября 2004 г.</div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="info-label">Семейное положение</div>
+                    <div class="info-value">Не женат</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Иностранные языки</div>
+                    <div class="info-value">Английский — B1 (Intermediate)</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Увлечения</div>
+                    <div class="info-value">Программирование, компьютерные игры, моделирование</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Учебная группа</div>
+                    <div class="info-value">25ИВ15БИ (ПензГТУ)</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Навыки и технологии</div>
+                <div class="tags-container">
+                   <span class="skill-badge">C++ (основы)</span>
+                   <span class="skill-badge">C#</span>
+                   <span class="skill-badge">SQL (основы)</span>
+                   <span class="skill-badge">ООП</span>
+                   <span class="skill-badge">Работа с нейросетями</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Личные качества</div>
+                <div class="tags-container">
+                    <span class="tag">Ответственность</span>
+                    <span class="tag">Обучаемость</span>
+                    <span class="tag">Коммуникабельность</span>
+                    <span class="tag">Умение работать в команде</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Награды и поощрения</div>
+                <div class="info-value" style="color: #888; font-style: italic;">🏆 Диплом об окончании техникума.</div>
+            </div>
+        </aside>
+
+        <!-- Right Content Area -->
+        <section class="content-area">
+            
+            <div class="section">
+                <div class="section-title">Образование</div>
+                
+                <div class="timeline-item">
+                    <div class="item-title">Пензенский государственный технологический университет (ПензГТУ)</div>
+                    <span class="item-date">2024 – настоящее время</span>
+                    <div class="item-subtitle">Информатика и вычислительная техника</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item-title">Сердобский многопрофильный техникум</div>
+                    <span class="item-date">2020 – 2024</span>
+                    <div class="item-subtitle">Компьютерные системы и комплексы</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item-title">МОУ СОШ №1 г. Сердобска</div>
+                    <span class="item-date">2011 – 2020</span>
+                    <div class="item-subtitle">Аттестат</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Профессиональный опыт</div>
+                
+                <div class="timeline-item">
+                    <div class="job-title">Мастер по обслуживанию абонентов</div>
+                    <div class="job-company">ПАО "Ростелеком" Пензенского филиала, г. Сердобск</div>
+                    <div class="job-date">Февраль 2026 – Сегодняшний день</div>
+                    <ul class="job-desc" style="margin-left: 1rem;">
+                        <li>Обслуживание линий связи</li>
+                        <li>Настройка оборудования</li>
+                        <li>Выездные работы по точкам</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Портфолио и проекты</div>
+                <div class="portfolio-note">
+                     В портфолио представлены учебные и практические работы.
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Дополнительно</div>
+                <div class="info-value">
+                    ✅ Опыт работы с Git (GitHub, ветвление, PR)<br>
+                    ✅ Базы данных (SQL, основы проектирования)
+                </div>
+            </div>
+
+        </section>
+    </div>
+</div>
+
+</body>
+</html>
